@@ -1,4 +1,4 @@
-/* NutriTrack 0.1.0 — dados armazenados localmente no navegador */
+/* NutriTrack 0.2.0 — dados armazenados localmente no navegador */
 const DB_KEY = "nutritrack_local_v1";
 const $ = s => document.querySelector(s);
 const today = () => {const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};

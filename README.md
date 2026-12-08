@@ -1,6 +1,6 @@
-# NutriTrack 0.1.0
+# NutriTrack 0.2.0
 
-Aplicativo PWA instalável para controle alimentar e evolução corporal. A versão inicial armazena os dados no próprio navegador/aparelho, usando `localStorage`. Não há conta, servidor ou sincronização.
+Aplicativo PWA instalável para controle alimentar e evolução corporal. A versão armazena os dados no próprio navegador/aparelho, usando `localStorage`. Não há conta, servidor ou sincronização.
 
 ## Recursos incluídos
 - Vários perfis independentes no mesmo aparelho.
@@ -33,7 +33,7 @@ Abra `http://localhost:8000` no navegador.
 - O backup JSON é importante: exporte regularmente e guarde uma cópia fora do aparelho.
 - A base nutricional incluída é pequena e de referência aproximada, não é uma importação integral oficial da TACO/TBCA. Confira rótulos e fontes oficiais.
 - Estimativas de gasto energético e IMC são orientativas e não constituem diagnóstico nem prescrição nutricional.
-- A versão atual não inclui leitor de código de barras, fotos, gráficos avançados nem sincronização.
+- A versão atual não inclui leitor de código de barras, fotos nem sincronização.
 
 ## Estrutura
 - `index.html`: telas e formulários
