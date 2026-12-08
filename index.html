@@ -109,7 +109,7 @@
 
   <dialog id="foodDialog">
     <form method="dialog" class="dialog-card" id="foodDialogForm">
-      <div class="dialog-head"><div><p class="eyebrow">REGISTRO ALIMENTAR</p><h2 id="foodDialogTitle">Adicionar alimento</h2></div><button class="icon-btn close-dialog" aria-label="Fechar">×</button></div>
+      <div class="dialog-head"><div><p class="eyebrow">REGISTRO ALIMENTAR</p><h2 id="foodDialogTitle">Adicionar alimento</h2></div><button type="button" class="icon-btn close-dialog" aria-label="Fechar">×</button></div>
       <label>Alimento<select id="foodSelect" required></select></label>
       <div class="form-grid"><label>Quantidade (g)<input id="foodGrams" type="number" min="1" max="5000" value="100" required></label><label>Refeição<select id="foodMeal"><option>Café da manhã</option><option>Almoço</option><option>Lanche</option><option>Jantar</option><option>Ceia</option></select></label></div>
       <label>Data<input type="date" id="foodDate" required></label>
@@ -120,7 +120,7 @@
 
   <dialog id="profileDialog">
     <form method="dialog" class="dialog-card" id="profileDialogForm">
-      <div class="dialog-head"><div><p class="eyebrow">NOVO PERFIL</p><h2>Adicionar pessoa</h2></div><button class="icon-btn close-dialog" aria-label="Fechar">×</button></div>
+      <div class="dialog-head"><div><p class="eyebrow">NOVO PERFIL</p><h2>Adicionar pessoa</h2></div><button type="button" class="icon-btn close-dialog" aria-label="Fechar">×</button></div>
       <label>Nome<input id="newProfileName" required maxlength="40" placeholder="Ex.: Ana"></label>
       <div class="form-grid"><label>Data de nascimento<input id="newProfileBirth" type="date"></label><label>Altura (cm)<input id="newProfileHeight" type="number" min="50" max="250" placeholder="Ex.: 165"></label></div>
       <button class="primary full">Criar perfil</button>
@@ -129,7 +129,7 @@
 
   <dialog id="customFoodDialog">
     <form method="dialog" class="dialog-card" id="customFoodForm">
-      <div class="dialog-head"><div><p class="eyebrow">MINHA BASE</p><h2>Cadastrar alimento</h2></div><button class="icon-btn close-dialog" aria-label="Fechar">×</button></div>
+      <div class="dialog-head"><div><p class="eyebrow">MINHA BASE</p><h2>Cadastrar alimento</h2></div><button type="button" class="icon-btn close-dialog" aria-label="Fechar">×</button></div>
       <label>Nome do alimento<input id="customFoodName" required maxlength="70"></label>
       <p class="muted tiny">Informe os nutrientes por 100 g.</p>
       <div class="form-grid"><label>Calorias (kcal)<input id="customKcal" type="number" min="0" step="0.1" required></label><label>Proteínas (g)<input id="customProtein" type="number" min="0" step="0.1" required></label><label>Carboidratos (g)<input id="customCarbs" type="number" min="0" step="0.1" required></label><label>Gorduras (g)<input id="customFat" type="number" min="0" step="0.1" required></label></div>
