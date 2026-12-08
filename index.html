@@ -17,6 +17,7 @@
     <div class="top-actions">
       <select id="activeProfile" aria-label="Perfil ativo"></select>
       <button class="icon-btn" id="backupBtn" title="Backup">⇧</button>
+      <button class="icon-btn" id="settingsBtn" data-view="settings" title="Configurações" aria-label="Configurações">⚙</button>
     </div>
   </header>
 
@@ -35,7 +36,7 @@
         <article class="macro-card"><div class="macro-icon fats">G</div><strong id="fatVal">0 g</strong><span>Gorduras</span><div class="mini-track"><i id="fatBar"></i></div><small id="fatGoal">Meta: 65 g</small></article>
       </div>
       <div class="section-heading"><h2>Refeições de hoje</h2><button class="text-btn" data-go="diary">Ver diário</button></div>
-      <div id="todayMeals" class="meal-list empty-state">Nenhum alimento registrado hoje.</div>
+      <div id="todayMeals" class="meal-list empty-state">Nenhum alimento registrado hoje. Toque em + Registrar para adicionar sua primeira refeição.</div>
       <div class="section-heading"><h2>Evolução do peso</h2><button class="text-btn" data-go="progress">Ver evolução</button></div>
       <div class="weight-summary" id="weightSummary"><div><span class="muted">Peso mais recente</span><strong>—</strong></div><div><span class="muted">Variação</span><strong>—</strong></div><div><span class="muted">Meta</span><strong>—</strong></div></div>
       <p class="privacy-note">🔒 Seus registros ficam neste aparelho. Faça backups regularmente.</p>
@@ -43,7 +44,7 @@
 
     <section id="view-diary" class="view">
       <div class="page-heading"><p class="eyebrow">ALIMENTAÇÃO</p><h1>Diário alimentar</h1><p class="muted">Registre o que comeu e acompanhe os nutrientes.</p></div>
-      <div class="date-card"><label for="diaryDate">Data</label><input type="date" id="diaryDate"></div>
+      <div class="date-card"><button type="button" class="icon-btn date-step" id="diaryPrev" aria-label="Dia anterior">‹</button><label for="diaryDate">Data</label><input type="date" id="diaryDate"><button type="button" class="icon-btn date-step" id="diaryNext" aria-label="Próximo dia">›</button></div>
       <div class="day-total" id="diaryTotals"></div>
       <div class="section-heading"><h2>Refeições</h2><button class="primary small" id="addFoodBtn">+ Alimento</button></div>
       <div id="diaryMeals" class="meal-list"></div>
@@ -61,11 +62,13 @@
     <section id="view-progress" class="view">
       <div class="page-heading"><p class="eyebrow">ACOMPANHAMENTO</p><h1>Evolução corporal</h1><p class="muted">Peso, medidas e histórico por perfil.</p></div>
       <div class="stat-grid" id="progressStats"></div>
+      <div class="section-heading"><h2>Evolução do peso</h2></div>
+      <div id="weightChart" class="chart-card"><p><strong>Gráfico de evolução do peso</strong>O gráfico aparece aqui quando houver pesagens registradas.</p></div>
       <div class="section-heading"><h2>Registrar peso</h2></div>
-      <form id="weightForm" class="form-card"><div class="form-grid"><label>Peso (kg)<input required type="number" min="1" max="500" step="0.1" id="weightInput" placeholder="Ex.: 78,5"></label><label>Data<input required type="date" id="weightDate"></label></div><label>Observação (opcional)<input id="weightNote" placeholder="Ex.: ao acordar"></label><button class="primary full">Salvar pesagem</button></form>
+      <form id="weightForm" class="form-card"><div class="form-grid"><label>Peso (kg)<input required type="number" min="1" max="500" step="0.01" id="weightInput" placeholder="Ex.: 78,5"></label><label>Data<input required type="date" id="weightDate"></label></div><label>Observação (opcional)<input id="weightNote" placeholder="Ex.: ao acordar"></label><button class="primary full">Salvar pesagem</button></form>
       <div class="section-heading"><h2>Histórico de peso</h2></div><div id="weightHistory" class="history-list"></div>
       <div class="section-heading"><h2>Medidas corporais</h2></div>
-      <form id="measureForm" class="form-card"><div class="form-grid"><label>Cintura (cm)<input type="number" min="1" step="0.1" id="waistInput"></label><label>Quadril (cm)<input type="number" min="1" step="0.1" id="hipInput"></label><label>Peito (cm)<input type="number" min="1" step="0.1" id="chestInput"></label><label>Data<input required type="date" id="measureDate"></label></div><button class="primary full">Salvar medidas</button></form>
+      <form id="measureForm" class="form-card"><div class="form-grid"><label>Cintura (cm)<input type="number" min="1" step="0.01" id="waistInput"></label><label>Quadril (cm)<input type="number" min="1" step="0.01" id="hipInput"></label><label>Peito (cm)<input type="number" min="1" step="0.01" id="chestInput"></label><label>Data<input required type="date" id="measureDate"></label></div><button class="primary full">Salvar medidas</button></form>
       <div id="measureHistory" class="history-list"></div>
     </section>
 
@@ -75,7 +78,7 @@
       <button class="primary full" id="addProfileBtn">+ Adicionar perfil</button>
       <div class="section-heading"><h2>Metas do perfil ativo</h2></div>
       <form id="goalsForm" class="form-card">
-        <div class="form-grid"><label>Meta de calorias (kcal)<input id="goalCalories" type="number" min="500" max="10000" required></label><label>Meta de peso (kg)<input id="goalWeight" type="number" min="1" max="500" step="0.1"></label><label>Proteínas (g)<input id="goalProtein" type="number" min="0" max="1000"></label><label>Carboidratos (g)<input id="goalCarbs" type="number" min="0" max="1000"></label><label>Gorduras (g)<input id="goalFat" type="number" min="0" max="1000"></label></div>
+        <div class="form-grid"><label>Meta de calorias (kcal)<input id="goalCalories" type="number" min="500" max="10000" required></label><label>Meta de peso (kg)<input id="goalWeight" type="number" min="1" max="500" step="0.01"></label><label>Proteínas (g)<input id="goalProtein" type="number" min="0" max="1000"></label><label>Carboidratos (g)<input id="goalCarbs" type="number" min="0" max="1000"></label><label>Gorduras (g)<input id="goalFat" type="number" min="0" max="1000"></label></div>
         <button class="primary full">Salvar metas</button>
       </form>
       <div class="section-heading"><h2>Dados do perfil</h2></div>
@@ -111,7 +114,8 @@
     <form method="dialog" class="dialog-card" id="foodDialogForm">
       <div class="dialog-head"><div><p class="eyebrow">REGISTRO ALIMENTAR</p><h2 id="foodDialogTitle">Adicionar alimento</h2></div><button type="button" class="icon-btn close-dialog" aria-label="Fechar">×</button></div>
       <label>Alimento<select id="foodSelect" required></select></label>
-      <div class="form-grid"><label>Quantidade (g)<input id="foodGrams" type="number" min="1" max="5000" value="100" required></label><label>Refeição<select id="foodMeal"><option>Café da manhã</option><option>Almoço</option><option>Lanche</option><option>Jantar</option><option>Ceia</option></select></label></div>
+      <div id="recentFoods" class="recent-foods" hidden></div>
+      <div class="form-grid"><label>Quantidade (g)<input id="foodGrams" type="number" min="1" max="5000" step="any" value="100" required></label><label>Refeição<select id="foodMeal"><option>Café da manhã</option><option>Almoço</option><option>Lanche</option><option>Jantar</option><option>Ceia</option></select></label></div>
       <label>Data<input type="date" id="foodDate" required></label>
       <div class="nutrition-preview" id="nutritionPreview">100 g • 0 kcal</div>
       <button class="primary full" id="saveFoodEntry">Adicionar ao diário</button>
@@ -132,7 +136,7 @@
       <div class="dialog-head"><div><p class="eyebrow">MINHA BASE</p><h2>Cadastrar alimento</h2></div><button type="button" class="icon-btn close-dialog" aria-label="Fechar">×</button></div>
       <label>Nome do alimento<input id="customFoodName" required maxlength="70"></label>
       <p class="muted tiny">Informe os nutrientes por 100 g.</p>
-      <div class="form-grid"><label>Calorias (kcal)<input id="customKcal" type="number" min="0" step="0.1" required></label><label>Proteínas (g)<input id="customProtein" type="number" min="0" step="0.1" required></label><label>Carboidratos (g)<input id="customCarbs" type="number" min="0" step="0.1" required></label><label>Gorduras (g)<input id="customFat" type="number" min="0" step="0.1" required></label></div>
+      <div class="form-grid"><label>Calorias (kcal)<input id="customKcal" type="number" min="0" max="900" step="0.1" required></label><label>Proteínas (g)<input id="customProtein" type="number" min="0" max="100" step="0.1" required></label><label>Carboidratos (g)<input id="customCarbs" type="number" min="0" max="100" step="0.1" required></label><label>Gorduras (g)<input id="customFat" type="number" min="0" max="100" step="0.1" required></label></div>
       <button class="primary full">Salvar alimento</button>
     </form>
   </dialog>
