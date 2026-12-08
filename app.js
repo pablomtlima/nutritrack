@@ -1,7 +1,7 @@
 /* NutriTrack 0.1.0 — dados armazenados localmente no navegador */
 const DB_KEY = "nutritrack_local_v1";
 const $ = s => document.querySelector(s);
-const today = () => new Date().toISOString().slice(0,10);
+const today = () => {const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36)+Math.random().toString(36).slice(2));
 const round = n => Math.round((Number(n)||0)*10)/10;
 const fmt = n => (Number(n)||0).toLocaleString("pt-BR",{maximumFractionDigits:1});
