@@ -9,23 +9,23 @@
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="styles.css">
-  <title>NutriTrack</title>
+  <title>NutriTrack 0.3.2</title>
 </head>
 <body>
   <header class="topbar">
-    <div class="brand"><div class="brand-mark">N</div><div><strong>NutriTrack</strong><small>Seu acompanhamento, no seu ritmo</small></div></div>
+    <div class="brand"><img class="brand-mark" src="icons/icon-192.png" alt="" width="42" height="42"><div><strong>NutriTrack</strong><small>Seu acompanhamento, no seu ritmo</small></div></div>
     <div class="top-actions">
       <select id="activeProfile" aria-label="Perfil ativo"></select>
-      <button class="icon-btn" id="backupBtn" title="Backup">⇧</button>
-      <button class="icon-btn" id="settingsBtn" data-view="settings" title="Configurações" aria-label="Configurações">⚙</button>
+      <button class="backup-btn" id="backupBtn" title="Backup" aria-label="Backup">Backup</button>
+      <button class="icon-btn" id="settingsBtn" data-view="settings" title="Configurações" aria-label="Configurações"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+  <circle cx="12" cy="12" r="3" /></svg></button>
     </div>
   </header>
 
   <main class="app-shell">
     <section id="view-dashboard" class="view active">
-      <div class="welcome-row"><div><p class="eyebrow" id="todayLabel">HOJE</p><h1>Seu resumo</h1><p class="muted" id="profileGreeting">Acompanhe sua rotina alimentar.</p></div><button class="primary" id="quickAdd">＋ Registrar alimento</button></div>
-      <div class="section-heading"><h2>Evolução do peso</h2><button class="text-btn" data-go="progress">Ver evolução</button></div>
-      <div class="weight-summary" id="weightSummary"><div><span class="muted">Peso mais recente</span><strong>—</strong></div><div><span class="muted">Variação</span><strong>—</strong></div><div><span class="muted">Meta</span><strong>—</strong></div></div>
+      <div class="welcome-row"><div><p class="eyebrow" id="todayLabel">HOJE</p><h1>Seu resumo</h1><p class="muted" id="profileGreeting">Acompanhe sua rotina alimentar.</p></div><button class="primary" id="quickAdd"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg> Registrar alimento</button></div>
       <section class="hero-card" aria-label="Progresso de calorias">
         <div class="hero-kicker"><span class="live-dot"></span> PROGRESSO DE HOJE</div>
         <div class="calorie-orbit" id="goalRing" role="img" aria-label="Progresso da meta calórica">
@@ -41,6 +41,8 @@
         <article class="macro-card"><div class="macro-icon carbs">C</div><strong id="carbsVal">0 g</strong><span>Carboidratos</span><div class="mini-track"><i id="carbsBar"></i></div><small id="carbsGoal">0 / 220 g</small></article>
         <article class="macro-card"><div class="macro-icon fats">G</div><strong id="fatVal">0 g</strong><span>Gorduras</span><div class="mini-track"><i id="fatBar"></i></div><small id="fatGoal">0 / 65 g</small></article>
       </div>
+      <div class="section-heading"><h2>Evolução do peso</h2><button class="text-btn" data-go="progress">Ver evolução</button></div>
+      <div class="weight-summary" id="weightSummary"><div><span class="muted">Peso mais recente</span><strong>—</strong></div><div><span class="muted">Variação</span><strong>—</strong></div><div><span class="muted">Meta</span><strong>—</strong></div></div>
       <div class="section-heading"><h2>Refeições de hoje</h2><button class="text-btn" data-go="diary">Ver diário</button></div>
       <div id="todayMeals" class="meal-list empty-state">Nenhum alimento registrado hoje. Toque em + Registrar para adicionar sua primeira refeição.</div>
       <p class="privacy-note">🔒 Seus registros ficam neste aparelho. Faça backups regularmente.</p>
@@ -48,15 +50,26 @@
 
     <section id="view-diary" class="view">
       <div class="page-heading"><p class="eyebrow">ALIMENTAÇÃO</p><h1>Diário alimentar</h1><p class="muted">Registre o que comeu e acompanhe os nutrientes.</p></div>
-      <div class="date-card"><button type="button" class="icon-btn date-step" id="diaryPrev" aria-label="Dia anterior">‹</button><label for="diaryDate">Data</label><input type="date" id="diaryDate"><button type="button" class="icon-btn date-step" id="diaryNext" aria-label="Próximo dia">›</button></div>
+      <div class="date-card"><button type="button" class="icon-btn date-step" id="diaryPrev" aria-label="Dia anterior"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg></button><label for="diaryDate" class="date-label"><svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" />
+  <path d="M16 2v3" />
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+  <path d="M3 9h18" />
+  <path d="M8 13h.01" />
+  <path d="M12 13h.01" />
+  <path d="M16 13h.01" />
+  <path d="M8 17h.01" />
+  <path d="M12 17h.01" />
+  <path d="M16 17h.01" /></svg> Data</label><input type="date" id="diaryDate"><button type="button" class="icon-btn date-step" id="diaryNext" aria-label="Próximo dia"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></button></div>
       <div class="day-total" id="diaryTotals"></div>
-      <div class="section-heading"><h2>Refeições</h2><button class="primary add-food-cta" id="addFoodBtn">＋ Adicionar alimento</button></div>
+      <div class="section-heading"><h2>Refeições</h2><button class="primary add-food-cta" id="addFoodBtn"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg> Adicionar alimento</button></div>
       <div id="diaryMeals" class="meal-list"></div>
     </section>
 
     <section id="view-foods" class="view">
       <div class="page-heading"><p class="eyebrow">BASE NUTRICIONAL</p><h1>Alimentos</h1><p class="muted">627 alimentos disponíveis. Pesquise e favorite os mais usados.</p></div>
-      <div class="search-wrap"><span>⌕</span><input id="foodSearch" type="search" placeholder="Buscar entre 627 alimentos..." autocomplete="off"></div>
+      <div class="search-wrap"><span class="search-icon"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg></span><input id="foodSearch" type="search" placeholder="Buscar entre 627 alimentos..." autocomplete="off"></div>
       <div class="filter-row"><button class="chip active" data-food-filter="all">Todos</button><button class="chip" data-food-filter="favorites">★ Favoritos</button><button class="chip" data-food-filter="taco">TACO</button><button class="chip" data-food-filter="base">Base inicial</button><button class="chip" data-food-filter="custom">Meus alimentos</button></div>
       <div id="foodResults" class="food-results"></div>
       <button class="outline full" id="newFoodBtn">+ Cadastrar alimento personalizado</button>
@@ -97,27 +110,30 @@
 
     <section id="view-settings" class="view">
       <div class="page-heading"><p class="eyebrow">DADOS E PRIVACIDADE</p><h1>Configurações</h1><p class="muted">Controle seus dados armazenados localmente.</p></div>
-      <div class="settings-card appearance-card"><div><strong>Aparência</strong><p>Escolha o tema do NutriTrack.</p></div><label class="theme-select-label" for="themePreference"><select id="themePreference" aria-label="Tema do aplicativo"><option value="system">Automático</option><option value="light">Claro</option><option value="dark">Escuro</option></select></label></div>
+      <div class="settings-card appearance-card"><div><strong>Aparência</strong><p>Escolha o tema do NutriTrack.</p></div><label class="theme-select-label" for="themePreference"><span id="themeIcon" aria-hidden="true"></span><select id="themePreference" aria-label="Tema do aplicativo"><option value="system">Automático</option><option value="light">Claro</option><option value="dark">Escuro</option></select></label></div>
       <div class="settings-card"><div><strong>Backup dos dados</strong><p>Exporte um arquivo JSON para guardar seus perfis e registros.</p></div><button class="primary" id="exportBtn">Exportar</button></div>
       <div class="settings-card"><div><strong>Restaurar backup</strong><p>Importe um backup anterior. Os dados atuais serão substituídos.</p></div><button class="outline" id="importBtn">Importar</button><input type="file" id="importFile" accept="application/json" hidden></div>
       <div class="settings-card"><div><strong>Instalação</strong><p>Use “Adicionar à tela inicial” no menu do navegador. A instalação PWA exige HTTPS ou ambiente local seguro.</p></div><span class="status-pill" id="installStatus">PWA</span></div>
       <div class="settings-card danger-card"><div><strong>Apagar todos os dados</strong><p>Remove perfis, refeições, alimentos personalizados e histórico deste aparelho.</p></div><button class="danger" id="resetBtn">Apagar</button></div>
       <p class="footnote">NutriTrack é uma ferramenta de registro e estimativa. Não fornece diagnóstico nem prescrição nutricional. Mantenha uma cópia de segurança fora do aparelho.</p>
-      <p class="muted tiny">NutriTrack • versão 0.3.1 • armazenamento local</p>
+      <p class="muted tiny">NutriTrack • versão 0.3.2 • armazenamento local</p>
     </section>
   </main>
 
-  <nav class="bottom-nav">
-    <button class="nav-item active" data-view="dashboard"><span>⌂</span><small>Início</small></button>
-    <button class="nav-item" data-view="diary"><span>▤</span><small>Diário</small></button>
-    <button class="nav-item" data-view="foods"><span>⌕</span><small>Alimentos</small></button>
-    <button class="nav-item" data-view="progress"><span>↗</span><small>Evolução</small></button>
-    <button class="nav-item" data-view="profiles"><span>◎</span><small>Perfis</small></button>
-  </nav>
+  <nav class="bottom-nav"><button class="nav-item active" data-view="dashboard"><span><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg></span><small>Início</small></button><button class="nav-item" data-view="diary"><span><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg></span><small>Diário</small></button><button class="nav-item" data-view="foods"><span><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg></span><small>Alimentos</small></button><button class="nav-item" data-view="progress"><span><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h6v6" />
+  <path d="m22 7-8.5 8.5-5-5L2 17" /></svg></span><small>Evolução</small></button><button class="nav-item" data-view="profiles"><span><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 2v2" />
+  <path d="M17.915 21a6 6 0 1 0-12 0" />
+  <path d="M8 2v2" />
+  <circle cx="12" cy="11" r="4" />
+  <rect x="3" y="3" width="18" height="18" rx="2" /></svg></span><small>Perfis</small></button></nav>
 
   <dialog id="foodDialog">
     <form method="dialog" class="dialog-card food-dialog-card" id="foodDialogForm">
-      <div class="dialog-head"><div><p class="eyebrow">REGISTRO ALIMENTAR</p><h2 id="foodDialogTitle">Adicionar alimento</h2></div><button type="button" class="icon-btn close-dialog" aria-label="Fechar">×</button></div>
+      <div class="dialog-head"><div><p class="eyebrow">REGISTRO ALIMENTAR</p><h2 id="foodDialogTitle">Adicionar alimento</h2></div><button type="button" class="icon-btn close-dialog" aria-label="Fechar"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button></div>
       <label>Buscar alimento<input id="foodDialogSearch" type="search" placeholder="Ex.: arroz, ovo, pizza..." autocomplete="off"></label>
       <div id="recentFoods" class="recent-foods" hidden></div>
       <div class="dialog-results-label"><strong>Resultados</strong><span>Toque para selecionar</span></div>
@@ -142,7 +158,8 @@
 
   <dialog id="profileDialog">
     <form method="dialog" class="dialog-card" id="profileDialogForm">
-      <div class="dialog-head"><div><p class="eyebrow">NOVO PERFIL</p><h2>Adicionar pessoa</h2></div><button type="button" class="icon-btn close-dialog" aria-label="Fechar">×</button></div>
+      <div class="dialog-head"><div><p class="eyebrow">NOVO PERFIL</p><h2>Adicionar pessoa</h2></div><button type="button" class="icon-btn close-dialog" aria-label="Fechar"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button></div>
       <label>Nome<input id="newProfileName" required maxlength="40" placeholder="Ex.: Ana"></label>
       <div class="form-grid"><label>Data de nascimento<input id="newProfileBirth" type="date"></label><label>Altura (cm)<input id="newProfileHeight" type="number" min="50" max="250" placeholder="Ex.: 165"></label></div>
       <button class="primary full">Criar perfil</button>
@@ -151,7 +168,8 @@
 
   <dialog id="customFoodDialog">
     <form method="dialog" class="dialog-card" id="customFoodForm">
-      <div class="dialog-head"><div><p class="eyebrow">MINHA BASE</p><h2>Cadastrar alimento</h2></div><button type="button" class="icon-btn close-dialog" aria-label="Fechar">×</button></div>
+      <div class="dialog-head"><div><p class="eyebrow">MINHA BASE</p><h2>Cadastrar alimento</h2></div><button type="button" class="icon-btn close-dialog" aria-label="Fechar"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg></button></div>
       <label>Nome do alimento<input id="customFoodName" required maxlength="70"></label>
       <p class="muted tiny">Informe os nutrientes por 100 g.</p>
       <div class="form-grid"><label>Calorias (kcal)<input id="customKcal" type="number" min="0" max="900" step="0.1" required></label><label>Proteínas (g)<input id="customProtein" type="number" min="0" max="100" step="0.1" required></label><label>Carboidratos (g)<input id="customCarbs" type="number" min="0" max="100" step="0.1" required></label><label>Gorduras (g)<input id="customFat" type="number" min="0" max="100" step="0.1" required></label></div>

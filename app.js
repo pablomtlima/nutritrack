@@ -1,4 +1,28 @@
-/* NutriTrack 0.3.1 — dados armazenados localmente no navegador */
+const ICONS = {"settings": "<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\" />\n  <circle cx=\"12\" cy=\"12\" r=\"3\" />", "plus": "<path d=\"M5 12h14\" />\n  <path d=\"M12 5v14\" />", "chevron-left": "<path d=\"m15 18-6-6 6-6\" />", "chevron-right": "<path d=\"m9 18 6-6-6-6\" />", "calendar-days": "<path d=\"M8 2v3\" />\n  <path d=\"M16 2v3\" />\n  <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" />\n  <path d=\"M3 9h18\" />\n  <path d=\"M8 13h.01\" />\n  <path d=\"M12 13h.01\" />\n  <path d=\"M16 13h.01\" />\n  <path d=\"M8 17h.01\" />\n  <path d=\"M12 17h.01\" />\n  <path d=\"M16 17h.01\" />", "search": "<path d=\"m21 21-4.34-4.34\" />\n  <circle cx=\"11\" cy=\"11\" r=\"8\" />", "star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z\" />", "x": "<path d=\"M18 6 6 18\" />\n  <path d=\"m6 6 12 12\" />", "moon": "<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\" />\n  <path d=\"M12 2v2\" />\n  <path d=\"M12 20v2\" />\n  <path d=\"m4.93 4.93 1.41 1.41\" />\n  <path d=\"m17.66 17.66 1.41 1.41\" />\n  <path d=\"M2 12h2\" />\n  <path d=\"M20 12h2\" />\n  <path d=\"m6.34 17.66-1.41 1.41\" />\n  <path d=\"m19.07 4.93-1.41 1.41\" />", "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" />\n  <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />", "book-open": "<path d=\"M12 5v16\" />\n  <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" />", "trending-up": "<path d=\"M16 7h6v6\" />\n  <path d=\"m22 7-8.5 8.5-5-5L2 17\" />", "rotate-ccw": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" />\n  <path d=\"M3 3v5h5\" />", "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" />\n  <path d=\"m15 5 4 4\" />", "contact-round": "<path d=\"M16 2v2\" />\n  <path d=\"M17.915 21a6 6 0 1 0-12 0\" />\n  <path d=\"M8 2v2\" />\n  <circle cx=\"12\" cy=\"11\" r=\"4\" />\n  <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" />"};
+
+function icon(name,cls="ui-icon"){
+ const body=ICONS[name];
+ return body?`<svg class="${cls}" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`:"";
+}
+function foodImage(food){
+ const n=norm((food&&food.name)||"");
+ if(/pizza/.test(n))return "images/pizza.jpg";
+ if(/salada|alface|folhas/.test(n))return "images/salada-bowl.jpg";
+ if(/frango.*grelhad|peito de frango/.test(n))return "images/frango-grelhado.jpg";
+ if(/smoothie|vitamina verde/.test(n))return "images/smoothie.jpg";
+ if(/cafe da manha|panqueca|iogurte.*fruta|aveia.*fruta/.test(n))return "images/cafe-da-manha.jpg";
+ if(/massa|espaguete|macarrao|pasta/.test(n))return "images/massa.jpg";
+ if(/frutas|salada de frutas|morango|uva|manga/.test(n))return "images/frutas.jpg";
+ if(/legumes|berinjela|pimentao|vagem|quiabo/.test(n))return "images/legumes.jpg";
+ if(/sobremesa|bolo de chocolate|chocolate/.test(n))return "images/sobremesa-chocolate.jpg";
+ if(/avocado toast|torrada.*abacate/.test(n))return "images/avocado-toast.jpg";
+ return "";
+}
+function photoMarkup(food,cls="food-thumb"){
+ const src=foodImage(food);
+ return src?`<img class="${cls}" src="${src}" alt="" loading="lazy">`:"";
+}
+/* NutriTrack 0.3.2 — dados armazenados localmente no navegador */
 const DB_KEY = "nutritrack_local_v1";
 const $ = s => document.querySelector(s);
 const today = () => {const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
@@ -33,7 +57,7 @@ let uiPrefs={theme:"system",favorites:[]}, storageLoadError=false;
 function loadUiPrefs(){try{const v=JSON.parse(localStorage.getItem(UI_KEY)||"{}");return {theme:["light","dark","system"].includes(v.theme)?v.theme:"system",favorites:Array.isArray(v.favorites)?v.favorites.filter(x=>typeof x==="string"):[]};}catch(e){return {theme:"system",favorites:[]};}}
 uiPrefs=loadUiPrefs();
 function saveUiPrefs(){try{localStorage.setItem(UI_KEY,JSON.stringify(uiPrefs));}catch(e){toast("Não foi possível salvar preferências neste aparelho.");}}
-function applyTheme(){const dark=uiPrefs.theme==="dark"||(uiPrefs.theme==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=dark?"dark":"light";const meta=$("#themeColorMeta");if(meta)meta.content=dark?"#091711":"#102b24";const sel=$("#themePreference");if(sel)sel.value=uiPrefs.theme;}
+function applyTheme(){const dark=uiPrefs.theme==="dark"||(uiPrefs.theme==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=dark?"dark":"light";const meta=$("#themeColorMeta");if(meta)meta.content=dark?"#091711":"#102b24";const sel=$("#themePreference");if(sel)sel.value=uiPrefs.theme;const ti=$("#themeIcon");if(ti)ti.innerHTML=icon(dark?"moon":"sun");}
 function toggleFavorite(id){uiPrefs.favorites=uiPrefs.favorites.includes(id)?uiPrefs.favorites.filter(x=>x!==id):[...uiPrefs.favorites,id];saveUiPrefs();renderFoods();toast(uiPrefs.favorites.includes(id)?"Adicionado aos favoritos.":"Removido dos favoritos.");}
 function isFavorite(id){return uiPrefs.favorites.includes(id);}
 const fmtN = v => v==null?"—":fmt(v);
@@ -84,8 +108,8 @@ function renderDashboard(){
 }
 function entryHtml(e,allowDelete=true){
  const f=e.snapshot||foods().find(x=>x.id===e.foodId)||{name:"Alimento removido"};
- const n=sumEntries([{...e,snapshot:f}]),k=f.kcal==null?"—":fmt(n.kcal);
- return `<div class="meal-entry"><div>${escapeHtml(f.name)}<small>${fmt(e.grams)} g • ${k==="—"?"—":k+" kcal"}</small></div><div class="entry-actions"><strong>${k}</strong>${allowDelete?`<button data-repeat-entry="${e.id}" aria-label="Repetir" title="Repetir">↻</button><button data-edit-entry="${e.id}" aria-label="Editar" title="Editar">✎</button><button data-delete-entry="${e.id}" aria-label="Excluir" title="Excluir">×</button>`:""}</div></div>`;
+ const n=sumEntries([{...e,snapshot:f}]),k=f.kcal==null?"—":fmt(n.kcal),photo=photoMarkup(f,"meal-photo");
+ return `<div class="meal-entry">${photo}<div class="meal-entry-main">${escapeHtml(f.name)}<small>${fmt(e.grams)} g • ${k==="—"?"—":k+" kcal"}</small></div><div class="entry-actions"><strong>${k}</strong>${allowDelete?`<button data-repeat-entry="${e.id}" aria-label="Repetir" title="Repetir">${icon("rotate-ccw")}</button><button data-edit-entry="${e.id}" aria-label="Editar" title="Editar">${icon("pencil")}</button><button data-delete-entry="${e.id}" aria-label="Excluir" title="Excluir">${icon("x")}</button>`:""}</div></div>`;
 }
 function renderDiary(){
  const p=profile(),d=$("#diaryDate").value||today();$("#diaryDate").value=d;
@@ -102,14 +126,14 @@ function renderFoods(){
  arr.sort((a,b)=>a.name.localeCompare(b.name,"pt-BR"));
  const shown=arr.slice(0,60);
  $("#foodResults").innerHTML=shown.map(f=>{
-   const source=f.custom?"Meu alimento":f.source==="TACO"?"TACO":"Base";
-   return `<div class="food-row${f.custom?" custom-food":""}"><div><strong>${escapeHtml(f.name)}</strong><small>${escapeHtml(f.category||"Sem categoria")} • ${fmtN(f.kcal)} kcal / 100 g • Fonte: ${source}</small><small>P ${fmtN(f.protein)} g · C ${fmtN(f.carbs)} g · G ${fmtN(f.fat)} g</small></div><div class="food-actions"><button type="button" class="favorite-btn${isFavorite(f.id)?" is-favorite":""}" data-favorite="${f.id}" aria-label="${isFavorite(f.id)?"Remover dos":"Adicionar aos"} favoritos" title="Favorito">${isFavorite(f.id)?"★":"☆"}</button><button type="button" data-add-food="${f.id}">Adicionar</button></div></div>`;
+  const source=f.custom?"Meu alimento":f.source==="TACO"?"TACO":"Base",photo=photoMarkup(f,"food-result-photo");
+  return `<div class="food-row${f.custom?" custom-food":""}">${photo}<div class="food-row-copy"><strong>${escapeHtml(f.name)}</strong><small>${escapeHtml(f.category||"Sem categoria")} • ${fmtN(f.kcal)} kcal / 100 g • Fonte: ${source}</small><small>P ${fmtN(f.protein)} g · C ${fmtN(f.carbs)} g · G ${fmtN(f.fat)} g</small></div><div class="food-actions"><button type="button" class="favorite-btn${isFavorite(f.id)?" is-favorite":""}" data-favorite="${f.id}" aria-label="${isFavorite(f.id)?"Remover dos":"Adicionar aos"} favoritos" title="Favorito">${icon("star")}</button><button type="button" data-add-food="${f.id}">Adicionar</button></div></div>`;
  }).join("")||'<div class="empty-state">Nenhum alimento encontrado.<br>Tente outra busca ou altere o filtro.</div>';
  if(arr.length>shown.length)$("#foodResults").innerHTML+=`<p class="footnote">Mostrando ${shown.length} de ${arr.length} resultados. Refine a busca para localizar o alimento.</p>`;
 }
 function renderProfiles(){const p=profile();$("#profileList").innerHTML=state.profiles.map(x=>`<div class="profile-row"><div class="avatar">${escapeHtml(x.name.slice(0,1).toUpperCase())}</div><div><strong>${escapeHtml(x.name)}</strong><small>${x.id===state.activeProfileId?"Perfil ativo":"Perfil independente"}</small></div>${x.id!==state.activeProfileId?`<button data-switch-profile="${x.id}">Abrir</button>`:"<span class='status-pill'>Ativo</span>"}${state.profiles.length>1?`<button data-remove-profile="${x.id}" title="Excluir perfil">×</button>`:""}</div>`).join("");
 $("#goalCalories").value=p.goals.calories??2000;$("#goalWeight").value=p.goals.weight||"";$("#goalProtein").value=p.goals.protein??120;$("#goalCarbs").value=p.goals.carbs??220;$("#goalFat").value=p.goals.fat??65;$("#profileName").value=p.name;$("#profileBirth").value=p.birth||"";$("#profileSex").value=p.sex||"other";$("#profileHeight").value=p.height||"";$("#profileActivity").value=p.activity||1.2;}
-function renderProgress(){const p=profile(),ws=[...p.weights].sort((a,b)=>b.date.localeCompare(a.date)),latest=ws[0],g=p.goals||{};const bmi=latest&&p.height?latest.kg/((p.height/100)**2):null;$("#progressStats").innerHTML=`<div class="stat-card"><strong>${latest?fmt(latest.kg)+" kg":"—"}</strong><span>Peso atual</span></div><div class="stat-card"><strong>${bmi?fmt(bmi):"—"}</strong><span>IMC estimado</span></div><div class="stat-card"><strong>${g.weight?fmt(g.weight)+" kg":"—"}</strong><span>Meta de peso</span></div>`;$("#weightHistory").innerHTML=ws.map(w=>`<div class="history-row"><div><strong>${fmt(w.kg)} kg</strong><small>${dateLabel(w.date)} ${w.note?"• "+escapeHtml(w.note):""}</small></div><button data-delete-weight="${w.id}">Excluir</button></div>`).join("")||'<div class="empty-state">Ainda não há pesagens registradas.<br>Registre sua primeira pesagem no formulário acima.</div>';const ms=[...p.measurements].sort((a,b)=>b.date.localeCompare(a.date));$("#measureHistory").innerHTML=ms.map(m=>`<div class="history-row"><div><strong>${dateLabel(m.date)}</strong><small>${[m.waist&&"Cintura "+fmt(m.waist)+" cm",m.hip&&"Quadril "+fmt(m.hip)+" cm",m.chest&&"Peito "+fmt(m.chest)+" cm"].filter(Boolean).join(" • ")}</small></div><button data-delete-measure="${m.id}">Excluir</button></div>`).join("")||'<div class="empty-state">Nenhuma medida registrada.<br>Preencha o formulário acima para registrar suas medidas.</div>';renderWeightChart();}
+function renderProgress(){const p=profile(),ws=[...p.weights].sort((a,b)=>b.date.localeCompare(a.date)),latest=ws[0],g=p.goals||{};const bmi=latest&&p.height?latest.kg/((p.height/100)**2):null;const initial=[...p.weights].sort((a,b)=>a.date.localeCompare(b.date))[0];const span=initial&&g.weight?initial.kg-Number(g.weight):0;const progress=initial&&latest&&g.weight&&span!==0?Math.max(0,Math.min(100,((initial.kg-latest.kg)/span)*100)):null;$("#progressStats").innerHTML=`<div class="stat-card progress-weight-card"><div><strong>${latest?fmt(latest.kg)+" kg":"—"}</strong><span>Peso atual</span></div><div><strong>${g.weight?fmt(g.weight)+" kg":"—"}</strong><span>Meta</span></div><div class="weight-progress-line"><strong>${progress==null?"—":Math.round(progress)+"%"}</strong><span>do caminho até a meta</span></div></div><div class="stat-card"><strong>${bmi?fmt(bmi):"—"}</strong><span>IMC estimado</span></div>`;$("#weightHistory").innerHTML=ws.map(w=>`<div class="history-row"><div><strong>${fmt(w.kg)} kg</strong><small>${dateLabel(w.date)} ${w.note?"• "+escapeHtml(w.note):""}</small></div><button data-delete-weight="${w.id}">Excluir</button></div>`).join("")||'<div class="empty-state">Ainda não há pesagens registradas.<br>Registre sua primeira pesagem no formulário acima.</div>';const ms=[...p.measurements].sort((a,b)=>b.date.localeCompare(a.date));$("#measureHistory").innerHTML=ms.map(m=>`<div class="history-row"><div><strong>${dateLabel(m.date)}</strong><small>${[m.waist&&"Cintura "+fmt(m.waist)+" cm",m.hip&&"Quadril "+fmt(m.hip)+" cm",m.chest&&"Peito "+fmt(m.chest)+" cm"].filter(Boolean).join(" • ")}</small></div><button data-delete-measure="${m.id}">Excluir</button></div>`).join("")||'<div class="empty-state">Nenhuma medida registrada.<br>Preencha o formulário acima para registrar suas medidas.</div>';renderWeightChart();}
 function renderWeightChart(){const box=$("#weightChart"),p=profile();const ws=[...p.weights].sort((a,b)=>a.date.localeCompare(b.date));if(!ws.length){box.innerHTML='<p><strong>Gráfico de evolução do peso</strong>O gráfico aparece aqui quando houver pesagens registradas.</p>';return;}
 const W=680,H=200,pl=46,pr=16,pt=30,pb=30;const vals=ws.map(w=>Number(w.kg));let min=Math.min(...vals),max=Math.max(...vals);const goal=Number(p.goals&&p.goals.weight)||0;if(goal){min=Math.min(min,goal);max=Math.max(max,goal);}if(min===max){min-=1;max+=1;}const pad=(max-min)*0.15;min-=pad;max+=pad;
 const X=i=>ws.length===1?W/2:pl+i*(W-pl-pr)/(ws.length-1);const Y=v=>pt+(1-(v-min)/(max-min))*(H-pt-pb);const fmtD=d=>{const s=d.split("-");return s[2]+"/"+s[1];};
@@ -151,8 +175,14 @@ function renderDialogFoodResults(){
  results.querySelectorAll("[data-select-food]").forEach(b=>b.addEventListener("click",()=>selectDialogFood(b.dataset.selectFood)));
  if(chosen){
    $("#selectedFoodSummary").hidden=false;
-   $("#selectedFoodSummary").innerHTML=`<strong>${escapeHtml(chosen.name)}</strong><span>${fmtN(chosen.kcal)} kcal / 100 g · ${escapeHtml(sourceLabel(chosen))}</span>`;
+   $("#selectedFoodSummary").innerHTML=`${photoMarkup(chosen,"selected-food-photo")}<div><strong>${escapeHtml(chosen.name)}</strong><span>${fmtN(chosen.kcal)} kcal / 100 g · ${escapeHtml(sourceLabel(chosen))}</span></div>`;
  } else {$("#selectedFoodSummary").hidden=true;$("#selectedFoodSummary").innerHTML="";}
+ // Correção 0.3.2: com um alimento selecionado, o modal entra no modo "ajustar porção" —
+ // a lista de resultados e os recentes são recolhidos para o botão de confirmar caber na
+ // tela do celular sem rolar. Digitar na busca (selectedFoodId=null) reexibe a lista.
+ results.hidden=!!chosen;
+ const rb=$("#recentFoods");
+ if(rb) rb.hidden=!!chosen||!recentFoods().length;
  updatePreview();
 }
 function selectDialogFood(id){selectedFoodId=id;renderDialogFoodResults();}

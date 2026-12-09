@@ -131,6 +131,7 @@ h3{font-size:14px}
 .food-row .food-actions{display:flex;align-items:center;gap:6px;flex:none}
 .food-row .favorite-btn{width:48px;min-width:48px;min-height:48px;padding:0;font-size:20px;background:var(--surface-2);color:var(--muted)}
 .food-row .favorite-btn.is-favorite{color:#e6a92e;background:var(--carbs-soft)}
+.food-row .favorite-btn.is-favorite .ui-icon{fill:currentColor}
 .food-row.custom-food{border-left:4px solid var(--emerald)}
 .stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .stat-card strong{font-size:20px;display:block;letter-spacing:-.4px}.stat-card span{font-size:11px;color:var(--muted)}
@@ -183,7 +184,7 @@ dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 
-/* NutriTrack 0.3.1 — Iteração 1 */
+/* NutriTrack 0.3.2 — Iteração 1 */
 .meal-group-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
 .meal-group-head h3{margin:0 0 3px}
 .meal-group-head small{font-size:12px;color:var(--muted);font-weight:750}
@@ -219,9 +220,60 @@ dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;
 .food-dialog-card .primary:disabled{opacity:.48;cursor:not-allowed}
 @media(max-width:420px){.dialog-card{width:min(94vw,460px);padding:18px}.dialog-food-results{max-height:190px}.portion-grid{gap:6px}.portion-grid button{font-size:12px}}
 
-/* Correção 0.3.1 (Fase 2): o atributo hidden precisa vencer as regras display
+/* Correção 0.3.2 (Fase 2): o atributo hidden precisa vencer as regras display
    dos componentes (.selected-food-summary usa display:grid, .recent-foods usa
    display:flex e .outline usa display:inline-flex, o que deixava a barra de
    resumo vazia visível no modal e o botão "Salvar e adicionar outro" visível
    no modo de edição). */
 [hidden]{display:none!important}
+
+/* NutriTrack 0.3.2 — identidade aprovada e imagens locais */
+.brand-mark{display:block;object-fit:contain;border-radius:12px;background:transparent;box-shadow:none}
+.ui-icon{display:block;width:20px;height:20px;flex:none}
+.icon-btn .ui-icon,.nav-item .ui-icon{width:21px;height:21px}
+.backup-btn{min-height:44px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.1);color:#fff;border-radius:12px;padding:0 11px;font-size:12px;font-weight:750}
+.welcome-row h1{font-size:clamp(25px,5.8vw,30px);letter-spacing:-.8px}
+.welcome-row .muted{font-size:13px;line-height:1.45}
+.welcome-row{margin-bottom:13px}
+.hero-card{padding:15px 18px 14px}
+.calorie-orbit{width:184px;height:184px;margin:12px auto 10px}
+.orbit-content strong{font-size:clamp(38px,10vw,46px);letter-spacing:-1.4px}
+.remaining-pill{margin-bottom:11px;padding:7px 13px}
+.section-heading{margin:17px 0 10px}
+.section-heading h2{font-size:17px}
+.macro-card{padding:11px 10px;border-radius:17px}
+.macro-icon{width:28px;height:28px;margin-bottom:8px}
+.macro-card strong{font-size:clamp(16px,4vw,19px)}
+.macro-card>span{font-size:11px}
+.macro-card small{font-size:10px}
+.weight-summary{margin-bottom:14px}
+.meal-entry{display:flex;align-items:center;gap:10px}
+.meal-entry-main{flex:1;min-width:0}
+.meal-photo{width:66px;height:66px;object-fit:cover;border-radius:13px;flex:none}
+.entry-actions button{width:40px;height:40px;min-width:40px;display:grid;place-items:center;border-radius:11px}
+.entry-actions .ui-icon{width:17px;height:17px}
+.food-row{display:flex;align-items:center;gap:11px}
+.food-result-photo{width:62px;height:62px;object-fit:cover;border-radius:12px;flex:none}
+.food-row-copy{min-width:0;flex:1}
+.food-actions button{min-height:44px}
+.food-actions .favorite-btn{display:grid;place-items:center}
+.food-actions .favorite-btn .ui-icon{width:18px;height:18px}
+.food-actions .is-favorite{color:#d49a25}
+.selected-food-summary{display:flex;align-items:center;gap:11px}
+.selected-food-summary>div{display:grid;gap:3px;min-width:0}
+.selected-food-photo{width:62px;height:62px;object-fit:cover;border-radius:12px;flex:none}
+.progress-weight-card{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.progress-weight-card>div{display:grid;gap:3px}
+.progress-weight-card .weight-progress-line{grid-column:1/-1;padding-top:9px;border-top:1px solid var(--line)}
+.progress-weight-card strong{font-size:21px}
+.progress-weight-card span{font-size:12px;color:var(--muted)}
+.nav-item span{font-size:0;display:grid;place-items:center}
+.nav-item span svg{width:21px;height:21px}
+.date-label{display:flex;align-items:center;gap:6px}
+.search-icon{display:grid;place-items:center}
+.dialog-card{gap:10px;padding:18px}
+.dialog-food-results{max-height:160px}
+.food-dialog-card .portion-section{gap:8px}
+.food-dialog-card .portion-grid{gap:6px}
+@media(max-width:560px){.welcome-row h1{font-size:26px}.calorie-orbit{width:174px;height:174px}.orbit-content strong{font-size:40px}.hero-card{padding:13px 15px}.meal-photo{width:58px;height:58px}.food-result-photo{width:56px;height:56px}}
+@media(max-width:380px){.macro-card{padding:9px 7px}.macro-card small{font-size:9px}}
