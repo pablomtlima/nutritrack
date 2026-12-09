@@ -1,4 +1,4 @@
-# NutriTrack 0.3.0
+# NutriTrack 0.3.1
 
 Aplicativo PWA instalável para controle alimentar e evolução corporal. A versão armazena os dados no próprio navegador/aparelho, usando `localStorage`. Não há conta, servidor ou sincronização.
 

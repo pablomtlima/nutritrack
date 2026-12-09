@@ -181,3 +181,47 @@ dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;
 @media(max-width:560px){.brand small{display:none}.topbar{height:62px}.top-actions select{max-width:116px}.app-shell{padding:15px 16px 42px}.welcome-row{align-items:flex-start}.welcome-row .primary{max-width:142px;font-size:13px;padding:12px}.calorie-orbit{width:190px;height:190px}.orbit-content strong{font-size:44px}}
 @media(max-width:380px){.app-shell{padding-left:12px;padding-right:12px}.top-actions{gap:5px}.top-actions select{max-width:94px;padding:0 6px;font-size:12px}.brand strong{font-size:15px}.macro-grid{gap:7px}.macro-card{padding:10px 8px}.macro-card strong{font-size:16px}.day-total{padding:13px 4px}.day-total span{font-size:10px}.day-total strong{font-size:16px}.form-grid{gap:8px}.calorie-orbit{width:176px;height:176px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* NutriTrack 0.3.1 — Iteração 1 */
+.meal-group-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.meal-group-head h3{margin:0 0 3px}
+.meal-group-head small{font-size:12px;color:var(--muted);font-weight:750}
+.meal-add{width:48px;height:48px;min-width:48px;border:0;border-radius:15px;background:var(--accent);color:#fff;font-size:28px;font-weight:500;display:grid;place-items:center;cursor:pointer;box-shadow:0 5px 14px rgba(17,126,83,.2)}
+.meal-add:active{transform:scale(.96)}
+.macro-card small{font-variant-numeric:tabular-nums}
+.calorie-orbit{width:218px;height:218px;margin:16px auto 14px}
+.orbit-content strong{font-size:clamp(48px,13vw,62px)}
+.food-dialog-card{gap:13px}
+.dialog-results-label,.portion-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dialog-results-label strong,.portion-heading strong{font-size:13px;color:var(--text)}
+.dialog-results-label span,.portion-heading span{font-size:11px;color:var(--muted)}
+.dialog-food-results{display:grid;gap:7px;max-height:220px;overflow:auto;overscroll-behavior:contain;padding:2px}
+.dialog-food-result{width:100%;min-height:58px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2);color:var(--text);padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;cursor:pointer}
+.dialog-food-result.selected{border:2px solid var(--emerald);background:var(--accent-soft);padding:9px 11px;box-shadow:0 0 0 2px color-mix(in srgb,var(--emerald) 12%,transparent)}
+.dialog-food-main{display:grid;gap:4px;min-width:0}
+.dialog-food-main strong{font-size:13px;line-height:1.3}
+.dialog-food-main small{font-size:11px;color:var(--muted)}
+.dialog-food-kcal{font-size:14px;font-weight:900;white-space:nowrap;text-align:right}
+.dialog-food-kcal small{display:block;font-size:10px;color:var(--muted);font-weight:600}
+.dialog-no-results{display:grid;gap:8px;padding:16px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:12px;line-height:1.5}
+.dialog-no-results strong{color:var(--text);font-size:14px}
+.dialog-no-results .outline{min-height:48px}
+.selected-food-summary{display:grid;gap:3px;padding:10px 12px;background:var(--accent-soft);border-radius:12px;color:var(--accent)}
+.selected-food-summary strong{font-size:13px}
+.selected-food-summary span{font-size:11px;font-weight:650}
+.portion-section{display:grid;gap:10px}
+.portion-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.portion-grid button{min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--text);font-size:13px;font-weight:850;cursor:pointer}
+.portion-grid button.active{background:var(--accent-soft);color:var(--accent);border:2px solid var(--emerald)}
+.custom-portion-label{display:grid;gap:6px;font-size:12px;font-weight:750;color:var(--muted)}
+.food-dialog-card .primary,.food-dialog-card .outline{min-height:52px;font-size:15px}
+.food-dialog-card .primary:disabled{opacity:.48;cursor:not-allowed}
+@media(max-width:420px){.dialog-card{width:min(94vw,460px);padding:18px}.dialog-food-results{max-height:190px}.portion-grid{gap:6px}.portion-grid button{font-size:12px}}
+
+/* Correção 0.3.1 (Fase 2): o atributo hidden precisa vencer as regras display
+   dos componentes (.selected-food-summary usa display:grid, .recent-foods usa
+   display:flex e .outline usa display:inline-flex, o que deixava a barra de
+   resumo vazia visível no modal e o botão "Salvar e adicionar outro" visível
+   no modo de edição). */
+[hidden]{display:none!important}

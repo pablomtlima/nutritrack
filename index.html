@@ -37,9 +37,9 @@
       </section>
       <div class="section-heading"><h2>Macronutrientes</h2><span class="muted">consumido / meta</span></div>
       <div class="macro-grid">
-        <article class="macro-card"><div class="macro-icon protein">P</div><strong id="proteinVal">0 g</strong><span>Proteínas</span><div class="mini-track"><i id="proteinBar"></i></div><small id="proteinGoal">Meta: 120 g</small></article>
-        <article class="macro-card"><div class="macro-icon carbs">C</div><strong id="carbsVal">0 g</strong><span>Carboidratos</span><div class="mini-track"><i id="carbsBar"></i></div><small id="carbsGoal">Meta: 220 g</small></article>
-        <article class="macro-card"><div class="macro-icon fats">G</div><strong id="fatVal">0 g</strong><span>Gorduras</span><div class="mini-track"><i id="fatBar"></i></div><small id="fatGoal">Meta: 65 g</small></article>
+        <article class="macro-card"><div class="macro-icon protein">P</div><strong id="proteinVal">0 g</strong><span>Proteínas</span><div class="mini-track"><i id="proteinBar"></i></div><small id="proteinGoal">0 / 120 g</small></article>
+        <article class="macro-card"><div class="macro-icon carbs">C</div><strong id="carbsVal">0 g</strong><span>Carboidratos</span><div class="mini-track"><i id="carbsBar"></i></div><small id="carbsGoal">0 / 220 g</small></article>
+        <article class="macro-card"><div class="macro-icon fats">G</div><strong id="fatVal">0 g</strong><span>Gorduras</span><div class="mini-track"><i id="fatBar"></i></div><small id="fatGoal">0 / 65 g</small></article>
       </div>
       <div class="section-heading"><h2>Refeições de hoje</h2><button class="text-btn" data-go="diary">Ver diário</button></div>
       <div id="todayMeals" class="meal-list empty-state">Nenhum alimento registrado hoje. Toque em + Registrar para adicionar sua primeira refeição.</div>
@@ -103,7 +103,7 @@
       <div class="settings-card"><div><strong>Instalação</strong><p>Use “Adicionar à tela inicial” no menu do navegador. A instalação PWA exige HTTPS ou ambiente local seguro.</p></div><span class="status-pill" id="installStatus">PWA</span></div>
       <div class="settings-card danger-card"><div><strong>Apagar todos os dados</strong><p>Remove perfis, refeições, alimentos personalizados e histórico deste aparelho.</p></div><button class="danger" id="resetBtn">Apagar</button></div>
       <p class="footnote">NutriTrack é uma ferramenta de registro e estimativa. Não fornece diagnóstico nem prescrição nutricional. Mantenha uma cópia de segurança fora do aparelho.</p>
-      <p class="muted tiny">NutriTrack • versão 0.3.0 • armazenamento local</p>
+      <p class="muted tiny">NutriTrack • versão 0.3.1 • armazenamento local</p>
     </section>
   </main>
 
@@ -116,15 +116,26 @@
   </nav>
 
   <dialog id="foodDialog">
-    <form method="dialog" class="dialog-card" id="foodDialogForm">
+    <form method="dialog" class="dialog-card food-dialog-card" id="foodDialogForm">
       <div class="dialog-head"><div><p class="eyebrow">REGISTRO ALIMENTAR</p><h2 id="foodDialogTitle">Adicionar alimento</h2></div><button type="button" class="icon-btn close-dialog" aria-label="Fechar">×</button></div>
-      <label>Buscar alimento<input id="foodDialogSearch" type="search" placeholder="Digite para localizar..." autocomplete="off"></label>
-      <label>Alimento<select id="foodSelect" required></select></label>
+      <label>Buscar alimento<input id="foodDialogSearch" type="search" placeholder="Ex.: arroz, ovo, pizza..." autocomplete="off"></label>
       <div id="recentFoods" class="recent-foods" hidden></div>
-      <div class="form-grid"><label>Quantidade (g)<input id="foodGrams" type="number" min="1" max="5000" step="any" value="100" required></label><label>Refeição<select id="foodMeal"><option>Café da manhã</option><option>Almoço</option><option>Lanche</option><option>Jantar</option><option>Ceia</option></select></label></div>
-      <label>Data<input type="date" id="foodDate" required></label>
-      <div class="nutrition-preview" id="nutritionPreview">100 g • 0 kcal</div>
-      <button class="primary full" id="saveFoodEntry">Adicionar ao diário</button>
+      <div class="dialog-results-label"><strong>Resultados</strong><span>Toque para selecionar</span></div>
+      <div id="foodDialogResults" class="dialog-food-results" aria-live="polite"></div>
+      <div id="selectedFoodSummary" class="selected-food-summary" hidden></div>
+      <section class="portion-section">
+        <div class="portion-heading"><strong>Quantidade</strong><span>Escolha uma porção rápida</span></div>
+        <div class="portion-grid">
+          <button type="button" data-portion="50">50 g</button>
+          <button type="button" data-portion="100" class="active">100 g</button>
+          <button type="button" data-portion="150">150 g</button>
+          <button type="button" data-portion="200">200 g</button>
+        </div>
+        <label class="custom-portion-label">Personalizado (g)<input id="foodGrams" type="number" min="1" max="5000" step="any" value="100" required></label>
+      </section>
+      <div class="form-grid"><label>Refeição<select id="foodMeal"><option>Café da manhã</option><option>Almoço</option><option>Lanche</option><option>Jantar</option><option>Ceia</option></select></label><label>Data<input type="date" id="foodDate" required></label></div>
+      <div class="nutrition-preview" id="nutritionPreview">Selecione um alimento para visualizar os nutrientes.</div>
+      <button type="submit" class="primary full" id="saveFoodEntry">Adicionar ao diário</button>
       <button type="button" class="outline full" id="saveFoodEntryAgain">Salvar e adicionar outro</button>
     </form>
   </dialog>
